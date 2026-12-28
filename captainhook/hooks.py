@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Dict, List
 
+from ._callbacks import same_callback
+
 
 def _freeze(value: Any) -> Any:
     if isinstance(value, dict):
@@ -71,7 +73,7 @@ class Hooks:
         hooks = self._hooks.get(hook_name)
         if not hooks:
             return
-        self._hooks[hook_name] = [h for h in hooks if h.callback is not callback]
+        self._hooks[hook_name] = [h for h in hooks if not same_callback(h.callback, callback)]
 
     def has_action(self, hook_name: str) -> bool:
         """Check if a hook has any actions."""
