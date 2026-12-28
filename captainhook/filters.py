@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Dict, List
 
+from ._callbacks import same_callback
+
 
 def _freeze(value: Any) -> Any:
     if isinstance(value, dict):
@@ -75,7 +77,7 @@ class Filters:
         callbacks = self._filters.get(tag)
         if not callbacks:
             return
-        self._filters[tag] = [f for f in callbacks if f.callback is not callback]
+        self._filters[tag] = [f for f in callbacks if not same_callback(f.callback, callback)]
 
     def has_filter(self, tag: str) -> bool:
         """Check if a filter exists."""
